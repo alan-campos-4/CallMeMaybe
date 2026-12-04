@@ -1,7 +1,7 @@
 import argparse
 from time import time
-from llm_sdk import Small_LLM_Model
-from .json_processing import load_json_array
+# from llm_sdk import Small_LLM_Model
+from .json_processing import load_json_array, write_results
 from .models import FunctionDef, Prompt
 
 
@@ -25,7 +25,8 @@ def main() -> None:
         prompts = load_json_array(args.input, Prompt)
     except ValueError as e:
         print(f"An error occured: {e}.\nProgram terminated")
-    model = Small_LLM_Model()
+    # model = Small_LLM_Model()
+
     elapsed = int(time() - start_time)
     minutes, seconds = divmod(elapsed, 60)
     print(f"Total time: {minutes} minutes and {seconds} seconds")

@@ -2,10 +2,45 @@
 
 # Call Me Maybe
 
+
+
+## Table of Contents
+
+1. [Description](#description)
+2. [Intructions](#instructions)
+3. [Resources](#resources)
+
+
+
+
+
 ---
 ## Description
 
-...
+This project involves the basics of natural language processing, translating natural language requests into precise function calls with typed arguments. The objective is to, given a prompt, extract the right function name and the correct arguments with proper types needed to answer the request.
+
+
+For example, given the prompt ``"What is the sum of 2 and 3?"``, the function call wil be:
+
+```json
+[
+  {
+    "prompt": "What is the sum of 2 and 3?",
+    "name": "fn_add_numbers",
+    "parameters": {"a": 2.0, "b": 3.0}
+  }
+]
+```
+
+It runs a small local model (Qwen3-0.6B) through the `llm_sdk` module.
+Asked politely for JSON, the model returns something parseable maybe **33%** of the time.
+This tool returns valid, schema-correct JSON **100% of the time**, because validity never depends on the model behaving.
+It is enforced while the text is being generated.
+That technique is called **constrained decoding**.
+
+
+
+
 
 ---
 ## Instructions
@@ -13,6 +48,10 @@
 ```bash
 uv run python -m src --functions_definition data/input/functions_definition.json --input data/input/function_calling_tests.json --output data/output/function_calls.json
 ```
+
+
+
+
 
 ---
 ## Resources
@@ -23,13 +62,6 @@ uv run python -m src --functions_definition data/input/functions_definition.json
 - [Controlling your LLM: Deep dive into Constrained Generation](https://medium.com/@docherty/controlling-your-llm-deep-dive-into-constrained-generation-1e561c736a20)
 
 
-- [OpenAI GPT-2 source code](https://github.com/openai/gpt-2/blob/master/src/encoder.py)
-- [Hugging Face tokenizers: byte-level BPE](https://huggingface.co/docs/tokenizers/en/index)
-
-- [Function calling internals: Grammar and Constrained Sampling](https://www.salmanq.com/blog/llm-constrained-sampling/)
-- [Logits and next-token prediction](https://mikexcohen.substack.com/p/llm-breakdown-26-logits-and-next)
-- [Constrained Decoding](https://mbrenndoerfer.com/writing/constrained-decoding-structured-llm-output)
-- [Structured Outputs and Constrained Decoding in Production](https://www.tmls.nyc/research/structured-outputs-constrained-decoding)
 
 #### Projects
 
