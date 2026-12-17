@@ -19,15 +19,14 @@
 
 This project involves the basics of natural language processing, translating natural language requests into precise function calls with typed arguments. The objective is to, given a prompt, extract the right function name and the correct arguments with proper types needed to answer the request.
 
-
-For example, given the prompt ``"What is the sum of 2 and 3?"``, the function call wil be:
+For example, given the prompt ``"What is the sum of 40 and 2?"``, the function call wil be:
 
 ```json
 [
   {
-    "prompt": "What is the sum of 2 and 3?",
+    "prompt": "What is the sum of 40 and 2?",
     "name": "fn_add_numbers",
-    "parameters": {"a": 2.0, "b": 3.0}
+    "parameters": {"a": 40.0, "b": 2.0}
   }
 ]
 ```
@@ -46,7 +45,7 @@ That technique is called **constrained decoding**.
 ## Instructions
 
 ```bash
-uv run python -m src --functions_definition data/input/functions_definition.json --input data/input/function_calling_tests.json --output data/output/function_calls.json
+uv run python -m src --f data/input/functions_definition.json --i data/input/function_calling_tests.json --o data/output/function_calls.json
 ```
 
 
@@ -61,8 +60,21 @@ uv run python -m src --functions_definition data/input/functions_definition.json
 - [Guiding LLMs The Right Way: Fast, Non-Invasive Constrained Generation](#https://arxiv.org/html/2403.06988v1)
 - [Controlling your LLM: Deep dive into Constrained Generation](https://medium.com/@docherty/controlling-your-llm-deep-dive-into-constrained-generation-1e561c736a20)
 
-
-
 #### Projects
 
 - [CallMeMaybe](#https://github.com/sucamchi/CallMeMaybe)
+
+#### AI
+
+The large language model Claude was used to explain unwanted results and develop solutions.
+
+
+
+## TODO
+
+• Algorithm explanation: Describe your constrained decoding approach in detail
+• Design decisions: Explain key choices in your implementation
+• Performance analysis: Discuss accuracy, speed, and reliability of your solution
+• Challenges faced: Document difficulties encountered and how you solved them
+• Testing strategy: Describe how you validated your implementation
+• Example usage: Provide clear examples of running your program

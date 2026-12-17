@@ -1,10 +1,11 @@
-NAME = src/__main__.py
+RUN = uv run python -m src
+TESTS = data/input/tests
 
 GREEN = "\033[0;32m"
 RED   = "\033[0;31m"
 END   = "\033[0m"
 
-.PHONY: install run debug clean lint lint-strict build fclean
+.PHONY: install run debug clean lint lint-strict build fclean test 
 
 .DEFAULT: help
 
@@ -16,15 +17,23 @@ help:
 	@echo "  make lint ........... Examine the project with flake and mypy"
 	@echo ""
 	@echo "  make fclean ......... Delete the virtual environment folder"
+	@echo "  make test ........... Run the tests"
 
 install:
 	@uv sync
 
 run:
-	@uv run python -m src --functions_definition data/input/functions_definition.json --input data/input/function_calling_tests.json --output data/output/function_calls.json
+	@$(RUN)
 
 debug:
 	@uv run --with-requirements $(NAME) python -m pdb $(NAME)
+
+clean:
+	@-find . -type f -name "*.pyc" -delete
+	@-find . -path '*/__pycache__*' -delete
+	@-find . -path '*/.mypy_cache*' -delete
+	@-rm -rf build/ dist/ .coverage htmlcov/ .pytest_cache/
+	@echo $(RED)"Directory cleared."$(END)
 
 lint:
 	@-flake8 . --exclude .git,.mypy_cache,.venv,__pycache__,tests
@@ -38,15 +47,23 @@ lint-strict:
 		--ignore-missing-imports --disallow-untyped-defs \
 		--check-untyped-defs
 
-clean:
-	@-find . -type f -name "*.pyc" -delete
-	@-find . -path '*/__pycache__*' -delete
-	@-find . -path '*/.mypy_cache*' -delete
-	@-rm -rf build/ dist/ .coverage htmlcov/ .pytest_cache/
-	@echo $(RED)"Directory cleared."$(END)
 
-build:
-	@uv build
 
 fclean:
 	@rm -rf .venv/
+
+test:
+	@for f in $(TESTS)/*.json; do \
+		name=$$(basename "$$f"); \
+		case "$$name" in \
+			*all*)	;; \
+			*)		echo -e "===== $$name =====\n"; \
+					case "$$name" in \
+						*function*)	$(RUN) -f $(TESTS)/$$name ;; \
+						*)          $(RUN) -i $(TESTS)/$$name ;; \
+					esac; \
+		esac; \
+		echo ""; \
+	done
+	@echo -e "========== All Functions ==========\n"
+	@$(RUN) -f $(TESTS)/functions_all.json -i $(TESTS)/prompts_all.json
