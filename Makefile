@@ -23,7 +23,7 @@ install:
 	@uv sync
 
 run:
-	@$(RUN)
+	@$(RUN) $(ARGS)
 
 debug:
 	@uv run --with-requirements $(NAME) python -m pdb $(NAME)
@@ -51,6 +51,7 @@ lint-strict:
 
 fclean:
 	@rm -rf .venv/
+	@echo $(RED)"Environment deleted."$(END)
 
 test:
 	@for f in $(TESTS)/*.json; do \

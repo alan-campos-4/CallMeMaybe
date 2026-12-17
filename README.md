@@ -40,6 +40,28 @@ That technique is called **constrained decoding**.
 
 
 
+Interaction with the Model
+• get_logits_from_input_ids(input_ids: List[int]) -> List[float]
+    Takes a list of token IDs and returns the logits produced by the LLM model.
+• get_path_to_vocab_file() -> str
+    Returns the path to the vocabulary file containing the correspondence
+    between token IDs and tokens.
+• encode(text: str) -> Tensor
+    Encodes a text string into a tensor of token IDs using the model’s
+    tokenizer.
+• decode(token_ids: List[int]) -> str (optional)
+    Optionally decodes a list of token IDs back into a text string.
+
+The Generation Pipeline
+1. Prompt.
+2. Tokenization.
+3. Input IDs.
+4. LLM Processing.
+5. Logits.
+6. Token Selection.
+
+
+
 
 ---
 ## Instructions
@@ -47,8 +69,10 @@ That technique is called **constrained decoding**.
 ```bash
 uv run python -m src --f data/input/functions_definition.json --i data/input/function_calling_tests.json --o data/output/function_calls.json
 ```
-
-
+Or just
+```bash
+make run
+```
 
 
 
@@ -57,8 +81,7 @@ uv run python -m src --f data/input/functions_definition.json --i data/input/fun
 
 #### Documentation
 
-- [Guiding LLMs The Right Way: Fast, Non-Invasive Constrained Generation](#https://arxiv.org/html/2403.06988v1)
-- [Controlling your LLM: Deep dive into Constrained Generation](https://medium.com/@docherty/controlling-your-llm-deep-dive-into-constrained-generation-1e561c736a20)
+- [Constrained Decoding - Interactive](#https://mbrenndoerfer.com/writing/constrained-decoding-structured-llm-output)
 
 #### Projects
 
@@ -66,7 +89,7 @@ uv run python -m src --f data/input/functions_definition.json --i data/input/fun
 
 #### AI
 
-The large language model Claude was used to explain unwanted results and develop solutions.
+The AI chatbot Claude was used to help understand concepts and handle unwanted results.
 
 
 

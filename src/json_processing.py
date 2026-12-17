@@ -34,9 +34,6 @@ def load_json_array(filepath: str,
     except ValidationError as e:
         raise ValueError(f"invalid entry in {filepath}: {e}")
     print(f"Loaded {len(results)} {model.__name__}s.")
-    for e in results: 
-        print("- ", e)
-    print()
     return results
 
 
